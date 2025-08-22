@@ -1,0 +1,562 @@
+/* Reset và Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #f9fafb;
+    line-height: 1.5;
+    color: #111827;
+}
+
+/*--------------------- Giao Diện người dùng --------------*/
+
+.container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Header Styles */
+.header {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.header.header-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header.header-animate {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #fef2f2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.logo-text {
+    font-weight: 600;
+    font-size: 18px;
+    color: #dc2626;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #dc2626;
+}
+
+.nav-link.active {
+    color: #111827;
+    font-weight: 500;
+}
+
+/* Dropdown Styles */
+.nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    color: #9ca3af;
+    transition: transform 0.2s;
+}
+
+.nav-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    min-width: 400px;
+    margin-top: 8px;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-content {
+    display: flex;
+    padding: 16px;
+}
+
+.dropdown-locations {
+    flex: 1;
+    border-right: 1px solid #f3f4f6;
+    padding-right: 16px;
+}
+
+.location-item {
+    display: block;
+    padding: 8px 0;
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.location-item:hover {
+    color: #dc2626;
+}
+
+.dropdown-categories {
+    flex: 2;
+    padding-left: 16px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.category-item:hover {
+    background-color: #f9fafb;
+}
+
+.category-icon {
+    font-size: 16px;
+}
+
+.category-label {
+    font-size: 14px;
+    color: #111827;
+}
+
+.category-item:first-child .category-label {
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-input {
+    width: 192px;
+    height: 36px;
+    padding: 0 12px 0 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #dc2626;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.btn-outline {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+}
+
+.btn-outline:hover {
+    background-color: #f9fafb;
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.btn-outline:active {
+    transform: scale(0.98);
+}
+
+.auth-link {
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 0 6px;
+}
+
+.auth-link:hover {
+    color: #dc2626;
+}
+
+/* Hero Section */
+.hero {
+    padding: 24px 0;
+}
+
+.hero-image img {
+    width: 320px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 24px;
+}
+
+.hero-content {
+    background-color: #fff7ed;
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    /* Đẩy chữ sát bên phải */
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+    /* Cho chữ rộng hơn */
+}
+
+.hero-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.hero-description {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 16px;
+    max-width: 384px;
+}
+
+.btn-primary {
+    background-color: #fb923c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #f97316;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+
+/* Section Styles */
+.section {
+    padding: 24px 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.section-description {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.view-more {
+    color: #f97316;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.view-more:hover {
+    text-decoration: underline;
+    color: #ea580c;
+}
+
+/* Restaurant Grid */
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.restaurant-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
+}
+
+.restaurant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section.visible,
+.restaurant-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-image {
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.restaurant-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #dc2626;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.card-content {
+    padding: 12px;
+}
+
+.restaurant-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.restaurant-location {
+    color: #6b7280;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.restaurant-status {
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #f3f4f6;
+    margin-top: 48px;
+    padding: 32px 0 16px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.footer-section {
+    flex-direction: column;
+}
+
+.footer-list {
+    flex: 1;
+    max-width: 600px;
+    text-align: left;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-actions {
+        order: 2;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .hero-image {
+        margin-left: 0;
+    }
+
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dropdown-menu {
+        min-width: 300px;
+    }
+
+    .dropdown-content {
+        flex-direction: column;
+    }
+
+    .dropdown-locations {
+        border-right: none;
+        border-bottom: 1px solid #f3f4f6;
+        padding-right: 0;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .dropdown-categories {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-input {
+        width: 120px;
+    }
+
+    .hero-image img {
+        width: 150px;
+        height: 90px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .nav {
+        gap: 16px;
+    }
+}
+
+/* Animation cho dropdown */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
